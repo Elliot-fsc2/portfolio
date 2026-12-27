@@ -43,7 +43,7 @@ Live at **https://iamadrian.site** (Vercel project `adrian-portfolio`, team `ben
   - `A` on host `@` → `64.29.17.1`
   - `CNAME` on host `www` → `125fb5cc9ca450a1.vercel-dns-017.com`
 - **Metadata:** canonical, `og:url`, `og:image` and `twitter:image` in `index.html` point at `https://iamadrian.site`.
-- The local git repository has no remote yet. Create/push `Elliot-fsc2/portfolio` if you want GitHub-based previews and auto-deploys.
+- **GitHub auto-deploys:** the project is connected to `https://github.com/Elliot-fsc2/portfolio`. Pushes to `main` deploy to production automatically; other branches and pull requests get preview deployments.
 
 ## Projects and galleries
 
