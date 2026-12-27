@@ -1,0 +1,4 @@
+# Never upload local secrets to a Vercel deployment.
+.env
+.env.*
+!.env.example
