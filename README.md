@@ -32,13 +32,18 @@ GITHUB_LOGIN=Elliot-fsc2
 
 `GITHUB_TOKEN` is read only on the server. It is never exposed through Vite (`VITE_` prefix is not used) and `.env*` files are gitignored. The API requests and returns only the public contribution calendar; repository names, counts, descriptions and private repos are never requested.
 
-## Deploy to Vercel
+## Deployment
 
-1. Push this folder to a GitHub repo (for example `Elliot-fsc2/portfolio`).
-2. In Vercel, **Add New → Project** and import the repo. Vite is detected automatically: build `npm run build`, output `dist`.
-3. Add `GITHUB_TOKEN` under **Settings → Environment Variables** for Production, Preview and Development. `GITHUB_LOGIN` is optional and defaults to `Elliot-fsc2`.
-4. Deploy. `api/github.ts` becomes `/api/github`; it caches responses for one hour with stale-while-revalidate.
-5. After the first deploy, replace the relative `/og.png` URLs in `index.html` with the full deployed URL (`https://your-domain/og.png`).
+Live at **https://iamadrian.site** (Vercel project `adrian-portfolio`, team `benedictoadrian-4854s-projects`).
+
+- **Deploy:** from this folder, `npx vercel deploy --prod`. Vercel builds `npm run build` and deploys `dist` plus `api/github.ts` as `/api/github` (cached for one hour with stale-while-revalidate).
+- **Environment:** `GITHUB_TOKEN` is stored as a Vercel Secret for Production, Preview and Development. `GITHUB_LOGIN` is optional and defaults to `Elliot-fsc2`.
+- **Domains:** `iamadrian.site` is primary; `www.iamadrian.site` 308-redirects to it. DNS is on Namecheap BasicDNS and needs these records at the registrar:
+  - `A` on host `@` → `216.198.79.1`
+  - `A` on host `@` → `64.29.17.1`
+  - `CNAME` on host `www` → `125fb5cc9ca450a1.vercel-dns-017.com`
+- **Metadata:** canonical, `og:url`, `og:image` and `twitter:image` in `index.html` point at `https://iamadrian.site`.
+- The local git repository has no remote yet. Create/push `Elliot-fsc2/portfolio` if you want GitHub-based previews and auto-deploys.
 
 ## Projects and galleries
 
